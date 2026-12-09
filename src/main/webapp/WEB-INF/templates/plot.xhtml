@@ -1,0 +1,28 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets">
+    <svg xmlns="http://www.w3.org/2000/svg" class="plot" viewBox="0 0 400 400"
+         role="img" aria-label="Coordinate plane with the area">
+        <rect class="allowed" x="110" y="110" width="180" height="240"/>
+        <g class="area"
+           transform="translate(#{200 + area.offsetX * 30} #{200 - area.offsetY * 30}) rotate(#{-area.angleDeg})">
+            <path class="shape circle"/>
+            <rect class="shape rectangle"/>
+            <path class="shape triangle"/>
+        </g>
+        <line class="axis" x1="5" y1="200" x2="395" y2="200"/>
+        <line class="axis" x1="200" y1="395" x2="200" y2="5"/>
+        <path class="axis" d="M395 200 l-8 -4 v8 z M200 5 l-4 8 h8 z"/>
+        <text x="385" y="190">x</text>
+        <text x="208" y="14">y</text>
+        <g class="ticks"/>
+        <g class="points"/>
+    </svg>
+    <div class="plot-points" hidden="hidden">
+        <ui:repeat value="#{rows}" var="p">
+            <span data-x="#{p.x}" data-y="#{p.y}" data-hit="#{p.hit}"/>
+        </ui:repeat>
+        <ui:fragment rendered="#{last != null}">
+            <span data-x="#{last.x}" data-y="#{last.y}" data-hit="#{last.hit}" data-last="true"/>
+        </ui:fragment>
+    </div>
+</ui:composition>

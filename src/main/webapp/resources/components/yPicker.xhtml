@@ -1,0 +1,26 @@
+<ui:component xmlns="http://www.w3.org/1999/xhtml"
+              xmlns:ui="jakarta.faces.facelets"
+              xmlns:cc="jakarta.faces.composite"
+              xmlns:h="jakarta.faces.html"
+              xmlns:f="jakarta.faces.core">
+    <cc:interface>
+        <cc:attribute name="value" required="true" type="java.lang.Integer"/>
+        <cc:attribute name="choices" required="true" type="java.util.List"/>
+        <cc:attribute name="label" default="Координата Y:"/>
+    </cc:interface>
+
+    <cc:implementation>
+        <div class="y-picker">
+            <h:outputLabel for="select" value="#{cc.attrs.label}"/>
+            <h:selectOneMenu id="select"
+                             value="#{cc.attrs.value}"
+                             required="true"
+                             requiredMessage="Выберите Y">
+                <f:converter converterId="jakarta.faces.Integer"/>
+                <f:selectItem itemLabel="Выберите Y" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{cc.attrs.choices}"/>
+            </h:selectOneMenu>
+            <h:message for="select" styleClass="error"/>
+        </div>
+    </cc:implementation>
+</ui:component>

@@ -1,0 +1,54 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="nav">
+        <ui:include src="/WEB-INF/templates/nav.xhtml"/>
+    </ui:define>
+    <ui:define name="content">
+        <section id="info">
+            <h:form id="adminForm">
+                <h2>Черновик области</h2>
+                <p>Исходная фигура сначала поворачивается вокруг (0; 0), затем сдвигается.</p>
+                <h:messages id="messages" globalOnly="true" styleClass="error"/>
+
+                <h:outputLabel for="dx" value="Сдвиг по X:"/>
+                <h:inputText id="dx" value="#{adminBean.draft.offsetX}" converterMessage="Сдвиг должен быть числом"/>
+                <h:message for="dx" styleClass="error"/>
+                <h:outputLabel for="dy" value="Сдвиг по Y:"/>
+                <h:inputText id="dy" value="#{adminBean.draft.offsetY}" converterMessage="Сдвиг должен быть числом"/>
+                <h:message for="dy" styleClass="error"/>
+                <h:outputLabel for="angle" value="Поворот (градусы, против часовой):"/>
+                <h:inputText id="angle" value="#{adminBean.draft.angleDeg}" converterMessage="Угол должен быть числом"/>
+                <h:message for="angle" styleClass="error"/>
+                <p>Версия черновика: #{adminBean.draft.version}</p>
+
+                <h:commandButton id="save" value="Сохранить черновик" action="#{adminBean.save}">
+                    <f:ajax execute="@form" render="@form"/>
+                </h:commandButton>
+                <h:commandButton id="publish" value="Опубликовать версию" action="#{adminBean.publish}">
+                    <f:ajax execute="@form" render="@form :versionsForm"/>
+                </h:commandButton>
+                <h:panelGroup id="conflict" layout="block" rendered="#{adminBean.conflict}">
+                    <h:commandButton id="reload" value="Загрузить последний черновик" action="#{adminBean.reloadLatest}">
+                        <f:ajax render="@form"/>
+                    </h:commandButton>
+                </h:panelGroup>
+            </h:form>
+        </section>
+        <section class="results">
+            <h:form id="versionsForm">
+                <h:dataTable id="versions" value="#{adminBean.versions}" var="v">
+                    <f:facet name="caption">Опубликованные версии</f:facet>
+                    <h:column><f:facet name="header">Версия</f:facet>
+                        <h:link outcome="version" value="#{v.number}"><f:param name="id" value="#{v.id}"/></h:link>
+                    </h:column>
+                    <h:column><f:facet name="header">Сдвиг X</f:facet>#{v.offsetX}</h:column>
+                    <h:column><f:facet name="header">Сдвиг Y</f:facet>#{v.offsetY}</h:column>
+                    <h:column><f:facet name="header">Поворот</f:facet>#{v.angleDeg}</h:column>
+                </h:dataTable>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

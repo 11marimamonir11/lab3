@@ -1,0 +1,195 @@
+html {
+    background-color: lightyellow;
+}
+.page-header {
+    font-family: fantasy;
+    color: saddlebrown;
+    font-size: 24px;
+    background-color: rgb(255, 238, 182);
+    border-right: 8px solid saddlebrown;
+}
+.page-header p {
+    font-size: 18px;
+}
+form {
+    display: grid;
+    gap: 10px;
+    max-width: 300px;
+}
+input[type="text"],
+select {
+    padding: 8px;
+}
+form label {
+    color: saddlebrown;
+    font-size: 24px;
+}
+form > label {
+    font-weight: bold;
+}
+input[type="text"]:focus {
+    background-color: lightyellow;
+    outline: 2px solid saddlebrown;
+}
+button {
+    background-color: rgb(255, 238, 182);
+    color: black;
+    border: 2px solid saddlebrown;
+    padding: 10px 20px;
+    margin: 4px 2px;
+}
+button:hover {
+    background-color: saddlebrown;
+    color: white;
+}
+input[type="text"]:invalid:not(:placeholder-shown) {
+   border: 2px solid red; 
+}
+input[type="text"]:valid {
+    border: 2px solid green;
+}
+form > label::before {
+    content: "\25B8 ";
+    color: saddlebrown;
+}
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+canvas {
+    border: 2px solid saddlebrown;
+}
+.results {
+    grid-column: 1 / -1;
+    border: 2px solid saddlebrown;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid gray;
+}
+#error {
+    color: darkred;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: none;
+    padding: 8px 0;
+}
+.nav .who {
+    margin-left: auto;
+    color: saddlebrown;
+}
+
+.results form {
+    display: block;
+    max-width: none;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 10px;
+}
+.filters label {
+    font-size: 16px;
+}
+caption {
+    font-weight: bold;
+    color: saddlebrown;
+    padding: 8px;
+}
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 10px;
+}
+.hit {
+    color: green;
+}
+.miss {
+    color: darkred;
+}
+.error {
+    color: darkred;
+    font-weight: bold;
+    list-style: none;
+    padding: 0;
+}
+
+svg.plot {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border: 2px solid saddlebrown;
+    background-color: white;
+    cursor: crosshair;
+}
+svg.plot .shape {
+    fill: #3399ff;
+}
+svg.plot.no-r .shape {
+    opacity: 0.25;
+}
+svg.plot .allowed {
+    fill: none;
+    stroke: gray;
+    stroke-dasharray: 4 4;
+}
+svg.plot .axis,
+svg.plot .ticks line {
+    stroke: black;
+    fill: black;
+}
+svg.plot text {
+    font-size: 11px;
+}
+svg.plot .point.hit {
+    fill: green;
+}
+svg.plot .point.miss {
+    fill: red;
+}
+svg.plot .point.last {
+    stroke: black;
+    stroke-width: 2;
+}
+svg.plot text,
+svg.plot .allowed,
+svg.plot .axis,
+svg.plot .point {
+    pointer-events: none;
+}
+
+input[type="submit"] {
+    background-color: rgb(255, 238, 182);
+    color: black;
+    border: 2px solid saddlebrown;
+    padding: 10px 20px;
+    margin: 4px 2px;
+}
+input[type="submit"]:hover {
+    background-color: saddlebrown;
+    color: white;
+}
+
+fieldset td {
+    border: none;
+}
+
+input[type="submit"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

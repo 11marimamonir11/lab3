@@ -1,0 +1,44 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{versionBean.id}"/>
+            <f:viewAction action="#{versionBean.load}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="head">
+        <h:outputScript library="js" name="plot.js"/>
+    </ui:define>
+    <ui:define name="nav">
+        <ui:include src="/WEB-INF/templates/nav.xhtml"/>
+    </ui:define>
+    <ui:define name="content">
+        <h:panelGroup rendered="#{versionBean.version == null}">
+            <p class="error">Версия не найдена.</p>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{versionBean.version != null}" layout="block" id="info">
+            <h2>Версия области #{versionBean.version.number}</h2>
+            <p>Сдвиг: (#{versionBean.version.offsetX}; #{versionBean.version.offsetY}),
+                поворот: #{versionBean.version.angleDeg}°.</p>
+            <p>Опубликована: #{versionBean.version.publishedAt}
+                <h:outputText value=" (#{versionBean.version.publishedBy.username})"
+                              rendered="#{versionBean.version.publishedBy != null}"/></p>
+            <fieldset>
+                <legend>R для просмотра:</legend>
+                <label><input type="radio" name="r" value="1"/>1</label>
+                <label><input type="radio" name="r" value="2" checked="checked"/>2</label>
+                <label><input type="radio" name="r" value="3"/>3</label>
+            </fieldset>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{versionBean.version != null}" layout="block" id="graph-section">
+            <ui:include src="/WEB-INF/templates/plot.xhtml">
+                <ui:param name="area" value="#{versionBean.version}"/>
+                <ui:param name="rows" value="#{null}"/>
+                <ui:param name="last" value="#{null}"/>
+            </ui:include>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

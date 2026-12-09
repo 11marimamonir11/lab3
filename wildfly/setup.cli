@@ -1,0 +1,15 @@
+embed-server --std-out=echo --server-config=standalone.xml
+
+module add --name=org.postgresql --resources=${pg.jar} --dependencies=java.logging,java.sql,java.naming,jakarta.transaction.api
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql, driver-module-name=org.postgresql, driver-class-name=org.postgresql.Driver)
+
+data-source add --name=Lab3DS --jndi-name=java:jboss/datasources/Lab3DS --driver-name=postgresql --connection-url=${db.url} --user-name=${db.user} --password=${db.password} --validate-on-match=true --background-validation=false
+
+/system-property=lab3.admin.username:add(value=${admin.username})
+/system-property=lab3.admin.password:add(value=${admin.password})
+
+/interface=public:write-attribute(name=inet-address, value=0.0.0.0)
+
+/socket-binding-group=standard-sockets:write-attribute(name=port-offset, value=${port.offset})
+
+stop-embedded-server

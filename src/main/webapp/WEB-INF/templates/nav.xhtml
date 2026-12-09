@@ -1,0 +1,10 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <h:form id="navForm" styleClass="nav">
+        <h:link outcome="index" value="Проверка точек"/>
+        <h:link outcome="admin" value="Редактировать область" rendered="#{sessionScope.currentUser.role == 'ADMIN'}"/>
+        <span class="who">Пользователь: #{sessionScope.currentUser.username} (#{sessionScope.currentUser.role})</span>
+        <h:commandButton value="Выйти" action="#{loginBean.logout}"/>
+    </h:form>
+</ui:composition>
