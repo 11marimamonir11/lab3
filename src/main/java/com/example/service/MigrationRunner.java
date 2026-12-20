@@ -20,8 +20,7 @@ import java.util.List;
 
 @ApplicationScoped                                       //cdi scope annotation
 public class MigrationRunner {
-    private static final List<String> MIGRATIONS = List.of("V1__init.sql");
-
+    private static final List<String> MIGRATIONS = List.of("V1__init.sql", "V2__lab4_reports.sql");
     @Resource(lookup = "java:jboss/datasources/Lab3DS")
     private DataSource dataSource;
 
