@@ -29,7 +29,23 @@
         <servlet-name>HistoryExportServlet</servlet-name>
         <servlet-class>com.example.web.HistoryExportServlet</servlet-class>
     </servlet>
-
+    <servlet>
+        <servlet-name>lab4</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextClass</param-name>
+            <param-value>org.springframework.web.context.support.AnnotationConfigWebApplicationContext</param-value>
+        </init-param>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>com.example.lab4.Lab4Config</param-value>
+        </init-param>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>lab4</servlet-name>
+        <url-pattern>/lab4/*</url-pattern>
+    </servlet-mapping>
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>
