@@ -37,7 +37,8 @@ public class AuthFilter extends HttpFilter {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
-        if (api && !"GET".equals(request.getMethod()) && !validCsrf(request, user)) {
+        boolean changesState = !"GET".equals(request.getMethod());
+        if ((api || path.startsWith("/lab4")) && changesState && !validCsrf(request, user)) {
             JsonResponses.error(response, HttpServletResponse.SC_FORBIDDEN, "Invalid CSRF token");
             return;
         }
@@ -47,11 +48,15 @@ public class AuthFilter extends HttpFilter {
     private static boolean isPublic(String path) {
         return LOGIN_PAGE.equals(path)
                 || path.startsWith("/jakarta.faces.resource/")
+                || path.startsWith("/static/")
                 || "/error.html".equals(path);
     }
 
     private static boolean validCsrf(HttpServletRequest request, CurrentUser user) {
         String sent = request.getHeader("X-CSRF-Token");
+        if (sent == null) {
+            sent = request.getParameter("_csrf");
+        }
         return sent != null && MessageDigest.isEqual(
                 sent.getBytes(StandardCharsets.UTF_8),
                 user.csrfToken().getBytes(StandardCharsets.UTF_8));
