@@ -8,12 +8,15 @@ public final class Geometry {
 
     public static boolean isHit(double x, double y, double r,
                                 double offsetX, double offsetY, double angleDeg) {
+        double[] base = toBase(x, y, offsetX, offsetY, angleDeg);
+        return isHitBase(base[0], base[1], r);
+    }
+
+    public static double[] toBase(double x, double y, double offsetX, double offsetY, double angleDeg) {
         double a = Math.toRadians(angleDeg);
         double sx = x - offsetX;
         double sy = y - offsetY;
-        double baseX = sx * Math.cos(a) + sy * Math.sin(a);
-        double baseY = -sx * Math.sin(a) + sy * Math.cos(a);
-        return isHitBase(baseX, baseY, r);
+        return new double[] {sx * Math.cos(a) + sy * Math.sin(a), -sx * Math.sin(a) + sy * Math.cos(a)};
     }
 
     static boolean isHitBase(double x, double y, double r) {
