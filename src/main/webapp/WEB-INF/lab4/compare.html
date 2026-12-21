@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru">
 <head>
     <meta charset="UTF-8"/>
     <title>ЛР4: сравнение версий</title>
-    <link rel="stylesheet" th:href="@{/jakarta.faces.resource/styles.css.xhtml(ln='css')}"/>
-    <link rel="stylesheet" th:href="@{/static/lab4.css}"/>
-    <script th:src="@{/static/lab4.js}" defer="defer"></script>
+    <link rel="stylesheet" data-th-href="@{/jakarta.faces.resource/styles.css.xhtml(ln='css')}"/>
+    <link rel="stylesheet" data-th-href="@{/static/lab4.css}"/>
+    <script data-th-src="@{/static/lab4.js}" defer="defer"></script>
 </head>
 <body>
 <header class="page-header">
@@ -14,63 +14,63 @@
     <p>Вариант: 863187</p>
 </header>
 <nav class="nav">
-    <a th:href="@{/lab4/reports}">Отчеты</a>
-    <a th:href="@{/lab4/compare}">Сравнение версий</a>
-    <a th:href="@{/index.xhtml}">ЛР3</a>
-    <span class="who" th:text="'Пользователь: ' + ${username}">Пользователь</span>
+    <a data-th-href="@{/lab4/reports}">Отчеты</a>
+    <a data-th-href="@{/lab4/compare}">Сравнение версий</a>
+    <a data-th-href="@{/index.xhtml}">ЛР3</a>
+    <span class="who" data-th-text="'Пользователь: ' + ${username}">Пользователь</span>
 </nav>
 <main>
     <section id="info">
-        <form method="post" th:action="@{/lab4/compare}" th:object="${form}">
-            <input type="hidden" name="_csrf" th:value="${csrfToken}"/>
+        <form method="post" data-th-action="@{/lab4/compare}" data-th-object="${form}">
+            <input type="hidden" name="_csrf" data-th-value="${csrfToken}"/>
 
             <label for="versionA">Версия A:</label>
-            <select id="versionA" th:field="*{versionA}">
+            <select id="versionA" data-th-field="*{versionA}">
                 <option value="">Выберите</option>
-                <option th:each="v : ${versions}" th:value="${v.id()}"
-                        th:text="${v.number()} + ': сдвиг (' + ${v.offsetX()} + '; ' + ${v.offsetY()} + '), поворот ' + ${v.angleDeg()}">1</option>
+                <option data-th-each="v : ${versions}" data-th-value="${v.id()}"
+                        data-th-text="${v.number()} + ': сдвиг (' + ${v.offsetX()} + '; ' + ${v.offsetY()} + '), поворот ' + ${v.angleDeg()}">1</option>
             </select>
-            <p class="error" th:if="${#fields.hasErrors('versionA')}" th:errors="*{versionA}">error</p>
+            <p class="error" data-th-if="${#fields.hasErrors('versionA')}" data-th-errors="*{versionA}">error</p>
 
             <label for="versionB">Версия B:</label>
-            <select id="versionB" th:field="*{versionB}">
+            <select id="versionB" data-th-field="*{versionB}">
                 <option value="">Выберите</option>
-                <option th:each="v : ${versions}" th:value="${v.id()}"
-                        th:text="${v.number()} + ': сдвиг (' + ${v.offsetX()} + '; ' + ${v.offsetY()} + '), поворот ' + ${v.angleDeg()}">2</option>
+                <option data-th-each="v : ${versions}" data-th-value="${v.id()}"
+                        data-th-text="${v.number()} + ': сдвиг (' + ${v.offsetX()} + '; ' + ${v.offsetY()} + '), поворот ' + ${v.angleDeg()}">2</option>
             </select>
-            <p class="error" th:if="${#fields.hasErrors('versionB')}" th:errors="*{versionB}">error</p>
+            <p class="error" data-th-if="${#fields.hasErrors('versionB')}" data-th-errors="*{versionB}">error</p>
 
             <fieldset>
                 <legend>Радиус R:</legend>
-                <span th:each="rv : ${rValues}">
-                    <input type="checkbox" th:field="*{r}" th:value="${rv}"/>
-                    <label th:for="${#ids.prev('r')}" th:text="${rv}">1</label>
+                <span data-th-each="rv : ${rValues}">
+                    <input type="checkbox" data-th-field="*{r}" data-th-value="${rv}"/>
+                    <label data-th-for="${#ids.prev('r')}" data-th-text="${rv}">1</label>
                 </span>
             </fieldset>
-            <p class="error" th:if="${#fields.hasErrors('r')}" th:errors="*{r}">error</p>
+            <p class="error" data-th-if="${#fields.hasErrors('r')}" data-th-errors="*{r}">error</p>
 
             <button type="submit">Сравнить</button>
-            <p th:text="'Проверяется ' + ${pointCount} + ' точек: 21 значение X × 9 значений Y'">189</p>
+            <p data-th-text="'Проверяется ' + ${pointCount} + ' точек: 21 значение X × 9 значений Y'">189</p>
         </form>
     </section>
 
-    <section id="graph-section" th:if="${report != null}">
+    <section id="graph-section" data-th-if="${report != null}">
         <p>
-            Попадание в обе версии: <strong th:text="${report.bothHit()}">0</strong>,
-            промах в обеих: <strong th:text="${report.bothMiss()}">0</strong>,
-            появление попадания: <strong class="hit" th:text="${report.becameHit()}">0</strong>,
-            исчезновение попадания: <strong class="miss" th:text="${report.becameMiss()}">0</strong>
+            Попадание в обе версии: <strong data-th-text="${report.bothHit()}">0</strong>,
+            промах в обеих: <strong data-th-text="${report.bothMiss()}">0</strong>,
+            появление попадания: <strong class="hit" data-th-text="${report.becameHit()}">0</strong>,
+            исчезновение попадания: <strong class="miss" data-th-text="${report.becameMiss()}">0</strong>
         </p>
         <svg class="plot" viewBox="0 0 400 400" role="img" aria-label="Две версии области">
-            <path class="contour-a" th:attr="d=${outline},transform=${transformA}"/>
-            <path class="contour-b" th:attr="d=${outline},transform=${transformB}"/>
+            <path class="contour-a" data-th-attr="d=${outline},transform=${transformA}"/>
+            <path class="contour-b" data-th-attr="d=${outline},transform=${transformB}"/>
             <line class="axis" x1="5" y1="200" x2="395" y2="200"/>
             <line class="axis" x1="200" y1="395" x2="200" y2="5"/>
             <text x="385" y="190">x</text>
             <text x="208" y="14">y</text>
-            <circle th:each="p, s : ${points}" th:id="'point-' + ${s.index}" r="4"
-                    th:attr="cx=${p.svgX()},cy=${p.svgY()}"
-                    th:class="${p.hitB()} ? 'point became-hit' : 'point became-miss'"/>
+            <circle data-th-each="p, s : ${points}" data-th-id="'point-' + ${s.index}" r="4"
+                    data-th-attr="cx=${p.svgX()},cy=${p.svgY()}"
+                    data-th-class="${p.hitB()} ? 'point became-hit' : 'point became-miss'"/>
         </svg>
         <p>
             <span class="legend-a">Контур версии A (пунктир)</span>,
@@ -80,17 +80,17 @@
         </p>
     </section>
 
-    <section class="results" th:if="${report != null}">
+    <section class="results" data-th-if="${report != null}">
         <table id="changedPoints">
             <caption>Точки, у которых изменился результат</caption>
             <thead><tr><th>X</th><th>Y</th><th>A</th><th>B</th></tr></thead>
             <tbody>
-            <tr th:if="${points.isEmpty()}"><td colspan="4">Таких точек нет</td></tr>
-            <tr th:each="p, s : ${points}" th:attr="data-point=${s.index}">
-                <td th:text="${p.x()}">0</td>
-                <td th:text="${p.y()}">0</td>
-                <td th:text="${p.hitA()} ? 'попадание' : 'промах'">A</td>
-                <td th:text="${p.hitB()} ? 'попадание' : 'промах'">B</td>
+            <tr data-th-if="${points.isEmpty()}"><td colspan="4">Таких точек нет</td></tr>
+            <tr data-th-each="p, s : ${points}" data-th-attr="data-point=${s.index}">
+                <td data-th-text="${p.x()}">0</td>
+                <td data-th-text="${p.y()}">0</td>
+                <td data-th-text="${p.hitA()} ? 'попадание' : 'промах'">A</td>
+                <td data-th-text="${p.hitB()} ? 'попадание' : 'промах'">B</td>
             </tr>
             </tbody>
         </table>
