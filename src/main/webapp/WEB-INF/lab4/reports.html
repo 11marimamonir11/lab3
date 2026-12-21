@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru">
 <head>
     <meta charset="UTF-8"/>
     <title>ЛР4: отчеты</title>
-    <link rel="stylesheet" th:href="@{/jakarta.faces.resource/styles.css.xhtml(ln='css')}"/>
-    <link rel="stylesheet" th:href="@{/static/lab4.css}"/>
-    <script th:src="@{/static/lab4.js}" defer="defer"></script>
+    <link rel="stylesheet" data-th-href="@{/jakarta.faces.resource/styles.css.xhtml(ln='css')}"/>
+    <link rel="stylesheet" data-th-href="@{/static/lab4.css}"/>
+    <script data-th-src="@{/static/lab4.js}" defer="defer"></script>
 </head>
 <body>
 <header class="page-header">
@@ -14,19 +14,19 @@
     <p>Вариант: 863187</p>
 </header>
 <nav class="nav">
-    <a th:href="@{/lab4/reports}">Отчеты</a>
-    <a th:href="@{/lab4/compare}">Сравнение версий</a>
-    <a th:href="@{/index.xhtml}">ЛР3</a>
-    <span class="who" th:text="'Пользователь: ' + ${username}">Пользователь</span>
+    <a data-th-href="@{/lab4/reports}">Отчеты</a>
+    <a data-th-href="@{/lab4/compare}">Сравнение версий</a>
+    <a data-th-href="@{/index.xhtml}">ЛР3</a>
+    <span class="who" data-th-text="'Пользователь: ' + ${username}">Пользователь</span>
 </nav>
 <main>
     <section class="results">
         <h2>Статистика</h2>
-        <p>Исследовано точек: <strong th:text="${stats.points()}">0</strong></p>
-        <p>Переходов из промаха в попадание: <strong th:text="${stats.missToHit()}">0</strong></p>
-        <p>Переходов из попадания в промах: <strong th:text="${stats.hitToMiss()}">0</strong></p>
+        <p>Исследовано точек: <strong data-th-text="${stats.points()}">0</strong></p>
+        <p>Переходов из промаха в попадание: <strong data-th-text="${stats.missToHit()}">0</strong></p>
+        <p>Переходов из попадания в промах: <strong data-th-text="${stats.hitToMiss()}">0</strong></p>
         <p>Последняя очистка:
-            <span th:text="${lastCleanup != null} ? ${#temporals.format(lastCleanup, 'yyyy-MM-dd HH:mm:ss')} : 'не было'">-</span>
+            <span data-th-text="${lastCleanup != null} ? ${#temporals.format(lastCleanup, 'yyyy-MM-dd HH:mm:ss')} : 'не было'">-</span>
         </p>
         <button type="button" id="openClear">Очистить мои отчеты</button>
 
@@ -36,13 +36,13 @@
             <tr><th>Версия A</th><th>Версия B</th><th>R</th><th>Дата запуска</th><th>Карта</th></tr>
             </thead>
             <tbody>
-            <tr th:if="${reports.isEmpty()}"><td colspan="5">Отчетов пока нет</td></tr>
-            <tr th:each="r : ${reports}">
-                <td th:text="${r.versionA().number()}">1</td>
-                <td th:text="${r.versionB().number()}">2</td>
-                <td th:text="${r.r()}">2.0</td>
-                <td th:text="${#temporals.format(r.createdAt(), 'yyyy-MM-dd HH:mm:ss')}">date</td>
-                <td><a th:href="@{/lab4/compare(report=${r.id()})}">Открыть</a></td>
+            <tr data-th-if="${reports.isEmpty()}"><td colspan="5">Отчетов пока нет</td></tr>
+            <tr data-th-each="r : ${reports}">
+                <td data-th-text="${r.versionA().number()}">1</td>
+                <td data-th-text="${r.versionB().number()}">2</td>
+                <td data-th-text="${r.r()}">2.0</td>
+                <td data-th-text="${#temporals.format(r.createdAt(), 'yyyy-MM-dd HH:mm:ss')}">date</td>
+                <td><a data-th-href="@{/lab4/compare(report=${r.id()})}">Открыть</a></td>
             </tr>
             </tbody>
         </table>
@@ -53,8 +53,8 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
         <h2 id="clearTitle">Удалить все мои отчеты?</h2>
         <p>Это действие нельзя отменить.</p>
-        <form method="post" th:action="@{/lab4/reports/clear}">
-            <input type="hidden" name="_csrf" th:value="${csrfToken}"/>
+        <form method="post" data-th-action="@{/lab4/reports/clear}">
+            <input type="hidden" name="_csrf" data-th-value="${csrfToken}"/>
             <button type="submit">Удалить</button>
             <button type="button" id="cancelClear">Отмена</button>
         </form>
