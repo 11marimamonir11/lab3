@@ -19,10 +19,10 @@ public final class Geometry {
         return new double[] {sx * Math.cos(a) + sy * Math.sin(a), -sx * Math.sin(a) + sy * Math.cos(a)};
     }
 
-    static boolean isHitBase(double x, double y, double r) {
-        boolean circle = x <= EPS && y >= -EPS && x * x + y * y <= r * r + EPS;
-        boolean rectangle = x >= -EPS && x <= r + EPS && y >= -EPS && y <= r / 2 + EPS;
-        boolean triangle = x >= -EPS && x <= r + EPS && y <= EPS && y >= x / 2 - r / 2 - EPS;
-        return circle || rectangle || triangle;
+    public static boolean isHitBase(double x, double y, double r) {
+        boolean triangle = x <= EPS && x >= -r / 2 - EPS && y >= -EPS && y <= x + r / 2 + EPS;
+        boolean circle = x >= -EPS && y >= -EPS && x * x + y * y <= r * r / 4 + EPS;
+        boolean rectangle = x <= EPS && x >= -r / 2 - EPS && y <= EPS && y >= -r - EPS;
+        return triangle || circle || rectangle;
     }
 }
