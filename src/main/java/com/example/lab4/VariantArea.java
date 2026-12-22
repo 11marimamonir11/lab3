@@ -20,8 +20,7 @@ public final class VariantArea {
     }
 
     public static boolean isHit(double x, double y, double r, AreaVersionInfo version) {
-        double[] base = Geometry.toBase(x, y, version.offsetX(), version.offsetY(), version.angleDeg());
-        return isHitBase(base[0], base[1], r);
+        return Geometry.isHit(x, y, r, version.offsetX(), version.offsetY(), version.angleDeg());
     }
 
     static boolean isHitBase(double x, double y, double r) {
