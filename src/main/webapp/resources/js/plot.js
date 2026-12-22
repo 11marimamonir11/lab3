@@ -37,10 +37,11 @@ const Lab3Plot = (() => {
 
     function shapes(r) {
         const R = r * SCALE;
+        const H = R / 2;
         return {
-            circle: `M 0 0 L ${-R} 0 A ${R} ${R} 0 0 1 0 ${-R} Z`,
-            rectangle: { x: 0, y: -R / 2, width: R, height: R / 2 },
-            triangle: `M 0 0 L ${R} 0 L 0 ${R / 2} Z`
+            circle: `M 0 0 L ${H} 0 A ${H} ${H} 0 0 0 0 ${-H} Z`,
+            rectangle: { x: -H, y: 0, width: H, height: R },
+            triangle: `M 0 0 L ${-H} 0 L 0 ${-H} Z`
         };
     }
 
