@@ -3,6 +3,7 @@
                 xmlns:ui="jakarta.faces.facelets">
     <h:form id="navForm" styleClass="nav">
         <h:link outcome="index" value="Проверка точек"/>
+        <h:outputLink value="#{request.contextPath}/lab4/reports">ЛР4: сравнение версий</h:outputLink>
         <h:link outcome="admin" value="Редактировать область" rendered="#{sessionScope.currentUser.role == 'ADMIN'}"/>
         <span class="who">Пользователь: #{sessionScope.currentUser.username} (#{sessionScope.currentUser.role})</span>
         <h:commandButton value="Выйти" action="#{loginBean.logout}"/>
